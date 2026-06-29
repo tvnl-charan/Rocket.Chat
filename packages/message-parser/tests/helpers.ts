@@ -91,6 +91,24 @@ export const lineBreak = () => ({
 	value: undefined,
 });
 
+type Align = 'left' | 'center' | 'right' | undefined;
+
+export const tableCell = (value: unknown[], align: Align = undefined) => ({
+	type: 'TABLE_CELL' as const,
+	align,
+	value,
+});
+
+export const tableRow = (value: unknown[]) => ({
+	type: 'TABLE_ROW' as const,
+	value,
+});
+
+export const table = (header: unknown[], rows: unknown[]) => ({
+	type: 'TABLE' as const,
+	value: { header, rows },
+});
+
 export const katex = (value: string) => ({
 	type: 'KATEX' as const,
 	value,

@@ -34,6 +34,27 @@ export type CodeLine = {
 	value: Plain;
 };
 
+export type TableCellAlignment = 'left' | 'center' | 'right' | undefined;
+
+export type TableCell = {
+	type: 'TABLE_CELL';
+	align: TableCellAlignment;
+	value: Inlines[];
+};
+
+export type TableRow = {
+	type: 'TABLE_ROW';
+	value: TableCell[];
+};
+
+export type Table = {
+	type: 'TABLE';
+	value: {
+		header: TableCell[];
+		rows: TableRow[];
+	};
+};
+
 export type Color = {
 	type: 'COLOR';
 	value: {
@@ -209,6 +230,9 @@ export type Types = {
 	INLINE_KATEX: InlineKaTeX;
 	TIMESTAMP: Timestamp;
 	SPOILER_BLOCK: SpoilerBlock;
+	TABLE: Table;
+	TABLE_ROW: TableRow;
+	TABLE_CELL: TableCell;
 };
 
 export type ASTNode =
@@ -230,7 +254,8 @@ export type ASTNode =
 	| ChannelMention
 	| Emoji
 	| Color
-	| Tasks;
+	| Tasks
+	| Table;
 
 export type TypesKeys = keyof Types;
 
@@ -250,6 +275,6 @@ export type Inlines =
 	| Color
 	| InlineKaTeX;
 
-export type Blocks = Code | Heading | Quote | SpoilerBlock | ListItem | Tasks | OrderedList | UnorderedList | LineBreak | KaTeX;
+export type Blocks = Code | Heading | Quote | SpoilerBlock | ListItem | Tasks | OrderedList | UnorderedList | LineBreak | KaTeX | Table;
 
 export type Root = Array<Paragraph | Blocks> | [BigEmoji];
