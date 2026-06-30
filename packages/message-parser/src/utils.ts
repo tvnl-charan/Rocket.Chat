@@ -174,7 +174,7 @@ const tableCell = (value: Inlines[], align: TableCell['align']): TableCell => ({
 	value: trimCellContent(value),
 });
 
-export const table = (header: Inlines[][], aligns: Array<TableCell['align']>, rows: Inlines[][][]): Table => ({
+export const table = (header: Inlines[][], aligns: Array<TableCell['align']>, rows: Inlines[][][], source?: string): Table => ({
 	type: 'TABLE',
 	value: {
 		header: header.map((cell, index) => tableCell(cell, aligns[index])),
@@ -185,6 +185,7 @@ export const table = (header: Inlines[][], aligns: Array<TableCell['align']>, ro
 			}),
 		),
 	},
+	...(source !== undefined && { fallback: plain(source) }),
 });
 
 export const mentionUser = (() => {
